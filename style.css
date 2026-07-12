@@ -437,6 +437,7 @@ section h2 {
 
 .social-icons {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
 }
 
