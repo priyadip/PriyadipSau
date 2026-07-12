@@ -444,7 +444,15 @@ section h2 {
 .social-icons a {
     color: var(--text-color);
     font-size: 1.5rem;
+    line-height: 1;
     transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: block;
+    fill: currentColor;
 }
 
 .social-icons a:hover {
