@@ -102,6 +102,12 @@ header nav ul li a:hover {
     color: var(--primary-color);
 }
 
+header nav ul li a[aria-current="page"] {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 2px;
+}
+
 .hamburger {
     display: none;
     cursor: pointer;

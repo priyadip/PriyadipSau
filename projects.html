@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Priyadip Sau</title>
+    <meta name="description" content="Projects by Priyadip Sau in machine learning, deep learning, and generative AI.">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') document.body.classList.remove('dark-mode');
+      })();
+    </script>
+    <div id="particles-js"></div>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Priyadip Sau</a>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><button id="theme-toggle">🌙</button></li>
+                </ul>
+                <div class="hamburger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="projects" data-aos="fade-up">
+            <div class="container">
+                <h2>Projects</h2>
+                <div class="project-grid">
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Rice Dataset Classification using ResNet-18</h3>
+                        <p>Trained a ResNet-18 classifier from scratch, achieving 99.87% accuracy on a 5-class rice species dataset. Utilized Python and PyTorch for implementation.</p>
+                        <a href="https://github.com/priyadip" target="_blank">View on GitHub</a>
+                    </div>
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Persona Modeling with Fine-Tuned LLMs</h3>
+                        <p>For my Foundation Models & Gen AI course, I fine-tuned the Hermes-2-Pro-Llama-3-8B model to specialize in persona modeling, enhancing its ability to generate contextually consistent character responses.</p>
+                        <a href="https://github.com/priyadip" target="_blank">View on GitHub</a>
+                    </div>
+                     <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                        <h3>Advanced Customer Segmentation</h3>
+                        <p>Developed a novel clustering system for an ML course project by combining autoencoders for non-linear feature extraction with Gaussian Mixture Models (GMM) for probabilistic clustering.</p>
+                         <a href="https://github.com/priyadip" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Priyadip Sau. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

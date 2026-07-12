@@ -52,11 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Theme Toggler Logic ---
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
+        // Reflect whatever theme is already active (set by the inline
+        // no-flash script in <head>) on page load.
+        themeToggle.textContent = isInitiallyDark ? '🌙' : '☀️';
+
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             const isDarkMode = document.body.classList.contains('dark-mode');
-            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
-            
+            themeToggle.textContent = isDarkMode ? '🌙' : '☀️';
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+
             // Reload particles with the new theme config
             loadParticles(isDarkMode);
         });

@@ -4,19 +4,38 @@
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
 
 <url>
   <loc>https://priyadipsau.in/</loc>
-  <lastmod>2025-10-25T16:10:06+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
-  <loc>https://priyadipsau.in/Priyadip.pdf</loc>
-  <lastmod>2025-10-25T16:10:06+00:00</lastmod>
+  <loc>https://priyadipsau.in/about.html</loc>
   <priority>0.80</priority>
 </url>
-
+<url>
+  <loc>https://priyadipsau.in/skills.html</loc>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://priyadipsau.in/education.html</loc>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://priyadipsau.in/experience.html</loc>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://priyadipsau.in/projects.html</loc>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://priyadipsau.in/contact.html</loc>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://priyadipsau.in/Priyadip.pdf</loc>
+  <priority>0.60</priority>
+</url>
 
 </urlset>
