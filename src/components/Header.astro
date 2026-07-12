@@ -1,0 +1,29 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [{ href: '/about', label: 'About' }];
+---
+
+<header class="border-b border-border py-6">
+  <div class="measure mx-auto flex items-center justify-between gap-4 px-4">
+    <a href="/" class="font-mono text-sm text-text no-underline">Priyadip Sau</a>
+    <nav aria-label="Primary" class="flex items-center gap-4 font-mono text-sm">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="text-text-muted hover:text-text">
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://blog.priyadipsau.in"
+        target="_blank"
+        rel="noopener"
+        class="text-text-muted hover:text-text"
+      >
+        Notes ↗
+      </a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+packages:
+  - "."
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - simple-git-hooks
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  simple-git-hooks: true

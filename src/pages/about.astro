@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/priyadip.png';
+
+const education = [
+  {
+    school: 'Indian Institute of Technology Jodhpur',
+    degree: 'M.Tech in Artificial Intelligence',
+    dates: '2025 – 2027',
+    coursework: [
+      'Machine Learning',
+      'Artificial Intelligence',
+      'Foundation Models & Generative AI',
+      'Mathematical Foundations of Computer Science',
+    ],
+  },
+  {
+    school: 'University of North Bengal',
+    degree: 'M.Sc. in Mathematics',
+    dates: '2021 – 2023',
+    coursework: [
+      'Numerical Problem Solving by Computer Programming',
+      'Graph Theory, Algorithms & Combinatorics',
+      'Functional Analysis',
+      'Differential Equations & Special Functions',
+      'Modules & Linear Algebra',
+    ],
+  },
+  {
+    school: 'Vidyasagar University',
+    degree: 'B.Sc. in Mathematics',
+    dates: '2018 – 2021',
+    coursework: [
+      'Probability & Statistics',
+      'Linear Algebra',
+      'Linear Programming',
+      'Differential Equations & Vector Calculus',
+      'Partial Differential Equations & Applications',
+      'C',
+    ],
+  },
+];
+
+const experience = [
+  {
+    role: 'Math Teacher',
+    org: 'Vivekananda Public School, Odisha',
+    dates: 'Mar 2023 – Jul 2025',
+    description: 'Taught mathematics to Class VIII–XII at a CBSE-affiliated school.',
+  },
+  {
+    role: 'Subject Matter Expert',
+    org: 'Chegg India',
+    dates: 'Feb 2020 – Jan 2025',
+    description:
+      'Translated advanced math and calculus problems into clear, step-by-step solutions for a global student base.',
+  },
+];
+
+const skills = [
+  'Python',
+  'PyTorch',
+  'PEFT',
+  'LangChain',
+  'LlamaIndex',
+  'scikit-learn',
+  'XGBoost',
+  'LightGBM',
+  'pandas',
+  'NumPy',
+  'SciPy',
+  'MLflow',
+  'C++',
+  'LaTeX',
+  'Git',
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Priyadip Sau — M.Tech AI student at IIT Jodhpur, background in mathematics, working on mechanistic interpretability and the theory of deep learning."
+>
+  <header class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-start">
+    <Image
+      src={portrait}
+      alt="Priyadip Sau"
+      width={140}
+      height={202}
+      class="rounded border border-border object-cover"
+    />
+    <div>
+      <h1 class="text-3xl">Priyadip Sau</h1>
+      <p class="mt-3 text-text-muted">
+        I'm an M.Tech AI student at IIT Jodhpur with a mathematics background (M.Sc. Mathematics,
+        University of North Bengal; B.Sc. Mathematics, Vidyasagar University). I work on mechanistic
+        interpretability and the theory of deep learning — currently on how function vectors compose
+        in transformer residual streams, and on the structure of features learned by sparse
+        autoencoders. I value mathematically grounded, reproducible work.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-4 font-mono text-sm">
+        <a
+          href="/priyadip-sau-cv.pdf"
+          target="_blank"
+          class="rounded border border-border px-3 py-1.5 text-text hover:border-accent"
+          >View CV ↗</a
+        >
+        <a href="mailto:saupriyadip571@gmail.com" class="self-center text-accent"
+          >saupriyadip571@gmail.com</a
+        >
+      </div>
+    </div>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl">Education</h2>
+    <div class="flex flex-col gap-6">
+      {
+        education.map((entry) => (
+          <div class="border-l-2 border-border pl-4">
+            <h3 class="text-base font-semibold text-text">{entry.school}</h3>
+            <p class="font-mono text-sm text-text-muted">
+              {entry.degree} · {entry.dates}
+            </p>
+            <p class="mt-2 text-sm text-text-muted">{entry.coursework.join(' · ')}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl">Experience</h2>
+    <div class="flex flex-col gap-6">
+      {
+        experience.map((entry) => (
+          <div class="border-l-2 border-border pl-4">
+            <h3 class="text-base font-semibold text-text">{entry.role}</h3>
+            <p class="font-mono text-sm text-text-muted">
+              {entry.org} · {entry.dates}
+            </p>
+            <p class="mt-2 text-sm text-text-muted">{entry.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl">Skills</h2>
+    <p class="font-mono text-sm text-text-muted">{skills.join(' · ')}</p>
+  </section>
+
+  <section>
+    <h2 class="mb-4 text-xl">Elsewhere</h2>
+    <p class="font-mono text-sm">
+      <a href="https://github.com/priyadip" target="_blank" rel="noopener" class="text-accent"
+        >GitHub</a
+      >
+      <span class="text-text-muted"> · </span>
+      <a
+        href="https://www.linkedin.com/in/priyadip-cs/"
+        target="_blank"
+        rel="noopener"
+        class="text-accent">LinkedIn</a
+      >
+      <span class="text-text-muted"> · </span>
+      <a href="https://x.com/PriyadipSau" target="_blank" rel="noopener" class="text-accent">X</a>
+      <span class="text-text-muted"> · </span>
+      <a href="https://blog.priyadipsau.in" target="_blank" rel="noopener" class="text-accent"
+        >Notes</a
+      >
+    </p>
+  </section>
+</BaseLayout>
