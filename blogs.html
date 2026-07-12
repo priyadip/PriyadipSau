@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs | Priyadip Sau</title>
+    <meta name="description" content="Blog posts by Priyadip Sau on machine learning, interpretability, and mathematics.">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') document.body.classList.remove('dark-mode');
+      })();
+    </script>
+    <div id="particles-js"></div>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Priyadip Sau</a>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="blogs.html" aria-current="page">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><button id="theme-toggle">🌙</button></li>
+                </ul>
+                <div class="hamburger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="blogs" data-aos="fade-up">
+            <div class="container">
+                <h2>Blogs</h2>
+                <p style="text-align:center; opacity:0.8; margin-top:-1.5rem; margin-bottom:2rem;">
+                    Notes on ML, interpretability, and math, published at
+                    <a href="https://blog.priyadipsau.in" target="_blank" rel="noopener">blog.priyadipsau.in</a>.
+                </p>
+                <div id="blog-status" style="text-align:center; opacity:0.7;">Loading posts…</div>
+                <div class="project-grid" id="blog-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Priyadip Sau. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (async function loadBlogPosts() {
+            const statusEl = document.getElementById('blog-status');
+            const listEl = document.getElementById('blog-list');
+            try {
+                const res = await fetch('https://blog.priyadipsau.in/rss.xml');
+                if (!res.ok) throw new Error('Feed request failed: ' + res.status);
+                const xmlText = await res.text();
+                const xml = new DOMParser().parseFromString(xmlText, 'application/xml');
+                if (xml.querySelector('parsererror')) throw new Error('Feed did not parse');
+
+                const items = Array.from(xml.querySelectorAll('item'));
+                if (items.length === 0) {
+                    statusEl.textContent = 'No posts published yet — check back soon.';
+                    return;
+                }
+
+                statusEl.remove();
+                items.forEach((item) => {
+                    const title = item.querySelector('title')?.textContent ?? 'Untitled';
+                    const link = item.querySelector('link')?.textContent ?? 'https://blog.priyadipsau.in';
+                    const description = item.querySelector('description')?.textContent ?? '';
+                    const pubDate = item.querySelector('pubDate')?.textContent;
+                    const dateStr = pubDate
+                        ? new Date(pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                        : '';
+
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML =
+                        '<h3>' + title + '</h3>' +
+                        (dateStr ? '<p style="opacity:0.6; font-size:0.85rem;">' + dateStr + '</p>' : '') +
+                        '<p>' + description + '</p>' +
+                        '<a href="' + link + '" target="_blank" rel="noopener">Read on blog.priyadipsau.in</a>';
+                    listEl.appendChild(card);
+                });
+            } catch (err) {
+                console.warn('Could not load blog feed:', err);
+                statusEl.innerHTML =
+                    'Could not load posts right now — visit <a href="https://blog.priyadipsau.in" target="_blank" rel="noopener">blog.priyadipsau.in</a> directly.';
+            }
+        })();
+    </script>
+</body>
+</html>

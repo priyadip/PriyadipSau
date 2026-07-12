@@ -30,6 +30,10 @@
   <priority>0.80</priority>
 </url>
 <url>
+  <loc>https://priyadipsau.in/blogs.html</loc>
+  <priority>0.70</priority>
+</url>
+<url>
   <loc>https://priyadipsau.in/contact.html</loc>
   <priority>0.70</priority>
 </url>
